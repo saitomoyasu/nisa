@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>投資スタート 実践ロードマップ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A2744;
+  --navy-mid: #243358;
+  --green: #2D9E6B;
+  --green-light: #3DB87C;
+  --green-pale: #E8F7F0;
+  --gold: #D4AF37;
+  --gold-pale: #FBF4D6;
+  --bg: #F2F5F9;
+  --white: #FFFFFF;
+  --text: #1A2744;
+  --text-soft: #4A5568;
+  --text-mute: #8A9AB5;
+  --border: rgba(26,39,68,0.10);
+  --red: #E05252;
+  --orange: #E07A30;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;}
+
+/* ===== STICKY HEADER ===== */
+.sticky-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  background: var(--navy);
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.sh-title {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.progress-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-label {
+  color: rgba(255,255,255,0.65);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  min-width: 60px;
+  text-align: right;
+}
+.progress-label span {
+  color: var(--green-light);
+  font-weight: 700;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--navy-mid);
+  padding: 88px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 40px;
+  background: var(--bg);
+  clip-path: ellipse(60% 100% at 50% 100%);
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(45,158,107,0.2);
+  border: 1px solid rgba(45,158,107,0.5);
+  color: var(--green-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.hero h1 em {
+  color: var(--green-light);
+  font-style: normal;
+}
+.hero-sub {
+  color: rgba(255,255,255,0.58);
+  font-size: 0.92rem;
+  max-width: 480px;
+  margin: 0 auto 36px;
+}
+.hero-stages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.hero-stage-item {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.hero-stage-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75rem;
+  padding: 7px 16px;
+  border-radius: 24px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.hero-stage-pill:hover {
+  background: rgba(45,158,107,0.2);
+  border-color: rgba(45,158,107,0.5);
+  color: var(--green-light);
+}
+.hero-arrow {
+  color: rgba(255,255,255,0.2);
+  font-size: 1rem;
+  padding: 0 6px;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+}
+
+/* ===== STAGE BLOCK ===== */
+.stage {
+  margin-bottom: 48px;
+}
+.stage-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.stage-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.stage-icon.green { background: var(--green-pale); }
+.stage-icon.gold  { background: var(--gold-pale); }
+.stage-icon.navy  { background: rgba(26,39,68,0.07); }
+.stage-icon.red   { background: rgba(224,82,82,0.08); }
+
+.stage-meta { flex: 1; }
+.stage-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-mute);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.stage-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.stage-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.stage-badge.time { background: rgba(45,158,107,0.1); color: var(--green); }
+.stage-badge.done-count { background: rgba(26,39,68,0.07); color: var(--text-mute); }
+
+/* ===== TASK ITEMS ===== */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  transition: border-color 0.25s, background 0.25s;
+  overflow: hidden;
+}
+.task-item.completed {
+  background: var(--green-pale);
+  border-color: rgba(45,158,107,0.3);
+}
+
+.task-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Custom checkbox */
+.task-cb {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid #CBD5E0;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+  position: relative;
+}
+.task-item.completed .task-cb {
+  background: var(--green);
+  border-color: var(--green);
+}
+.task-cb-check {
+  opacity: 0;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 900;
+  transition: opacity 0.2s;
+}
+.task-item.completed .task-cb-check { opacity: 1; }
+
+.task-body { flex: 1; min-width: 0; }
+.task-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+  transition: color 0.2s;
+}
+.task-item.completed .task-name {
+  color: var(--green);
+}
+.task-desc {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+.task-item.completed .task-desc {
+  color: rgba(45,158,107,0.7);
+}
+
+.task-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.ttag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.ttag.green { background: rgba(45,158,107,0.12); color: var(--green); }
+.ttag.gold  { background: rgba(212,175,55,0.15);  color: #9A7E20; }
+.ttag.blue  { background: rgba(58,123,213,0.1);   color: #3A7BD5; }
+.ttag.gray  { background: rgba(26,39,68,0.07);    color: var(--text-mute); }
+.ttag.red   { background: rgba(224,82,82,0.1);    color: var(--red); }
+.ttag.orange{ background: rgba(224,122,48,0.1);   color: var(--orange); }
+
+/* Detail expand */
+.task-detail-toggle {
+  font-size: 0.75rem;
+  color: var(--text-mute);
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.2s;
+  align-self: center;
+}
+.task-main:hover .task-detail-toggle { color: var(--navy); }
+
+.task-detail {
+  display: none;
+  padding: 0 18px 16px 54px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.75;
+  border-top: 1px solid rgba(26,39,68,0.06);
+}
+.task-detail.open { display: block; }
+
+.task-detail ul {
+  list-style: none;
+  padding: 0;
+}
+.task-detail ul li {
+  padding: 3px 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.task-detail ul li::before {
+  content: '→';
+  color: var(--green);
+  font-size: 0.75rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* Info box inside task */
+.task-info-box {
+  background: rgba(26,39,68,0.04);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+.task-info-box strong { color: var(--navy); }
+
+/* ===== STAGE COMPLETE BANNER ===== */
+.stage-complete {
+  display: none;
+  background: var(--green);
+  color: white;
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  align-items: center;
+  gap: 10px;
+}
+.stage-complete.show { display: flex; }
+
+/* ===== TIPS SECTION ===== */
+.tips-section {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 36px;
+}
+.tips-title {
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.tips-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tip-card {
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.tip-card h4 {
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.tip-card p {
+  color: rgba(255,255,255,0.58);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+/* ===== AMOUNT SIMULATOR ===== */
+.simulator {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1.5px solid var(--border);
+  margin-bottom: 36px;
+}
+.sim-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sim-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.sim-label {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  width: 120px;
+  flex-shrink: 0;
+}
+.sim-input {
+  flex: 1;
+  min-width: 140px;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+.sim-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--navy);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.sim-val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  width: 80px;
+  text-align: right;
+}
+.sim-result {
+  background: var(--green-pale);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sim-result-item { text-align: center; }
+.sim-result-label {
+  font-size: 0.72rem;
+  color: var(--green);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.sim-result-num {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--navy);
+}
+.sim-note {
+  font-size: 0.72rem;
+  color: var(--text-mute);
+  margin-top: 10px;
+  text-align: right;
+}
+
+/* ===== BROKER COMPARE ===== */
+.broker-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.broker-card {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  border: 1.5px solid var(--border);
+}
+.broker-card.recommended {
+  border-color: var(--green);
+  position: relative;
+}
+.broker-card.recommended::before {
+  content: 'おすすめ';
+  position: absolute;
+  top: -10px; left: 14px;
+  background: var(--green);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.broker-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.broker-sub {
+  font-size: 0.75rem;
+  color: var(--text-mute);
+  margin-bottom: 12px;
+}
+.broker-points {
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+.broker-points li {
+  padding: 3px 0;
+  display: flex;
+  gap: 7px;
+}
+.broker-points li::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ===== FUND CARDS ===== */
+.fund-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.fund-card {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.fund-card.top { border-color: var(--gold); }
+.fund-rank {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  width: 32px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.fund-body { flex: 1; }
+.fund-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.fund-alias {
+  font-size: 0.75rem;
+  color: var(--text-mute);
+  margin-bottom: 6px;
+}
+.fund-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fund-stat {
+  font-size: 0.72rem;
+  background: rgba(26,39,68,0.05);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--text-soft);
+}
+.fund-stat strong { color: var(--navy); }
+
+/* ===== POPULAR FUNDS TABLE ===== */
+.popular-funds {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 36px;
+  font-size: 0.84rem;
+}
+
+.pf-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.pf-badge-ex {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.pf-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.pf-badge.idx, .pf-badge-ex.idx {
+  background: rgba(45,158,107,0.12);
+  color: var(--green);
+}
+.pf-badge.act, .pf-badge-ex.act {
+  background: rgba(58,123,213,0.12);
+  color: #3A7BD5;
+}
+
+.pf-header {
+  display: grid;
+  grid-template-columns: 52px 1fr 96px 100px 150px 86px;
+  gap: 0;
+  background: var(--navy);
+  padding: 10px 16px;
+}
+.pf-header > div {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.pf-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 96px 100px 150px 86px;
+  gap: 0;
+  padding: 13px 16px;
+  align-items: center;
+  border-bottom: 1px solid rgba(26,39,68,0.07);
+  transition: background 0.15s;
+}
+.pf-row:last-of-type { border-bottom: none; }
+.pf-row:hover { background: rgba(238,242,247,0.7); }
+.pf-row.rank1 { background: rgba(212,175,55,0.05); }
+.pf-row.rank2 { background: rgba(192,192,192,0.05); }
+
+.pf-col-rank { display: flex; align-items: center; }
+.pf-rank-num {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--text-mute);
+}
+.pf-rank-num.gold   { color: #B8961F; }
+.pf-rank-num.silver { color: #8A9AB5; }
+.pf-rank-num.bronze { color: #A0714A; }
+
+.pf-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+.pf-alias {
+  font-size: 0.72rem;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+.pf-cost {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.pf-cost.low  { background: rgba(45,158,107,0.1);  color: var(--green); }
+.pf-cost.mid  { background: rgba(224,122,48,0.1);  color: var(--orange); }
+.pf-cost.high { background: rgba(224,82,82,0.1);   color: var(--red); }
+
+.pf-col-target {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+.pf-nisa {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.pf-nisa.yes    { background: rgba(45,158,107,0.12); color: var(--green); }
+.pf-nisa.growth { background: rgba(58,123,213,0.1);  color: #3A7BD5; }
+
+.pf-note {
+  padding: 14px 18px;
+  font-size: 0.76rem;
+  color: var(--text-mute);
+  background: rgba(238,242,247,0.5);
+  border-top: 1px solid var(--border);
+  line-height: 1.7;
+}
+.pf-note strong { color: var(--navy); }
+
+@media(max-width: 640px) {
+  .pf-header,
+  .pf-row {
+    grid-template-columns: 36px 1fr 72px 68px;
+  }
+  .pf-col-target,
+  .pf-col-nisa {
+    display: none;
+  }
+}
+
+/* ===== FINAL CTA ===== */
+.final-cta {
+  background: var(--green);
+  color: white;
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  text-align: center;
+}
+.final-cta h2 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.final-cta p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.8);
+  max-width: 400px;
+  margin: 0 auto 20px;
+}
+.cta-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cta-link {
+  display: inline-block;
+  background: white;
+  color: var(--green);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 24px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.cta-link:hover { opacity: 0.85; }
+.cta-link.outline {
+  background: transparent;
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.5);
+}
+
+/* ===== SECTION SPACER ===== */
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-mute);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  margin-top: 32px;
+}
+
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  padding: 28px;
+  font-size: 0.74rem;
+  line-height: 1.9;
+}
+
+@media(max-width: 600px) {
+  .tips-grid { grid-template-columns: 1fr; }
+  .broker-cards { grid-template-columns: 1fr; }
+  .hero-stages { gap: 4px; }
+  .hero-arrow { display: none; }
+  .sim-label { width: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<div class="sticky-header">
+  <div class="sh-title">📋 投資スタート ロードマップ</div>
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label"><span id="progressCount">0</span> / <span id="progressTotal">0</span> 完了</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">実践編 · アクションプラン</div>
+  <h1>今日から始める<br><em>投資ロードマップ</em></h1>
+  <p class="hero-sub">口座開設から最初の積立まで。チェックを入れながら、自分のペースで進めましょう。</p>
+  <div class="hero-stages">
+    <div class="hero-stage-item">
+      <a href="#stage1" class="hero-stage-pill">準備・知識確認</a>
+      <span class="hero-arrow">›</span>
+    </div>
+    <div class="hero-stage-item">
+      <a href="#stage2" class="hero-stage-pill">口座開設</a>
+      <span class="hero-arrow">›</span>
+    </div>
+    <div class="hero-stage-item">
+      <a href="#stage3" class="hero-stage-pill">初回入金・設定</a>
+      <span class="hero-arrow">›</span>
+    </div>
+    <div class="hero-stage-item">
+      <a href="#stage4" class="hero-stage-pill">銘柄選び・積立開始</a>
+      <span class="hero-arrow">›</span>
+    </div>
+    <div class="hero-stage-item">
+      <a href="#stage5" class="hero-stage-pill">継続ルール作り</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIMULATOR -->
+  <div class="section-label">まず「いくら積み立てるか」を決める</div>
+  <div class="simulator">
+    <div class="sim-title">📐 積立シミュレーター</div>
+    <div class="sim-row">
+      <div class="sim-label">毎月の積立額</div>
+      <input type="range" class="sim-input" id="simAmount" min="3000" max="100000" step="1000" value="30000">
+      <div class="sim-val" id="simAmountVal">30,000円</div>
+    </div>
+    <div class="sim-row">
+      <div class="sim-label">想定年利</div>
+      <input type="range" class="sim-input" id="simRate" min="3" max="10" step="0.5" value="6">
+      <div class="sim-val" id="simRateVal">6.0%</div>
+    </div>
+    <div class="sim-row">
+      <div class="sim-label">運用期間</div>
+      <input type="range" class="sim-input" id="simYears" min="5" max="30" step="1" value="20">
+      <div class="sim-val" id="simYearsVal">20年</div>
+    </div>
+    <div class="sim-result">
+      <div class="sim-result-item">
+        <div class="sim-result-label">元本（投資総額）</div>
+        <div class="sim-result-num" id="simPrincipal">720万円</div>
+      </div>
+      <div class="sim-result-item">
+        <div class="sim-result-label">運用益（複利）</div>
+        <div class="sim-result-num" id="simProfit" style="color:var(--green)">+571万円</div>
+      </div>
+      <div class="sim-result-item">
+        <div class="sim-result-label">最終資産（税引前）</div>
+        <div class="sim-result-num" id="simTotal" style="color:var(--navy);font-size:1.6rem">1,291万円</div>
+      </div>
+    </div>
+    <div class="sim-note">※ 年利は一定と仮定したシミュレーションです。実際は変動します。</div>
+  </div>
+
+  <!-- STAGE 1 -->
+  <div class="stage" id="stage1">
+    <div class="stage-header">
+      <div class="stage-icon green">🗺️</div>
+      <div class="stage-meta">
+        <div class="stage-label">ステージ 1</div>
+        <div class="stage-title">準備・知識の最終確認</div>
+      </div>
+      <div class="stage-badge time">所要：1〜2日</div>
+    </div>
+
+    <div class="task-list" data-stage="1">
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">生活防衛資金を確認する</div>
+            <div class="task-desc">投資に回す前に「生活費の6ヶ月分」を別口座に確保する。これが安全網。</div>
+            <div class="task-tags">
+              <span class="ttag red">最優先</span>
+              <span class="ttag gray">銀行口座</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>月の生活費（家賃・食費・光熱費など）× 6ヶ月分を計算する</li>
+            <li>その金額は投資口座に移さず、普通預金や高金利の銀行口座（住信SBIネット銀行など）に保管</li>
+            <li>生活防衛資金と投資資金は「別の財布」として絶対に混ぜない</li>
+          </ul>
+          <div class="task-info-box">
+            <strong>例：</strong> 月25万円の生活費なら最低150万円を現金で確保。これがあれば「暴落しても売らなくていい」という精神的安定につながります。
+          </div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">毎月いくら投資に回せるか決める</div>
+            <div class="task-desc">手取りの20〜30%が目安。無理のない額からスタートが継続のコツ。</div>
+            <div class="task-tags">
+              <span class="ttag green">計画</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>収入 ー 固定費 ー 生活費 ー 貯金 ＝ 投資に回せる額を計算</li>
+            <li>最初は「少なすぎるかな」と感じる額でOK。月5,000円でも始めることが最重要</li>
+            <li>先取り投資（給料日に自動で積立）が最強。意志力に頼らない仕組みを作る</li>
+          </ul>
+          <div class="task-info-box">
+            <strong>上限の目安：</strong> NISA つみたて投資枠は年120万円（月10万円）まで。最大活用が理想だが、無理は禁物。
+          </div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">マイナンバーカードを準備する</div>
+            <div class="task-desc">口座開設に必須。スマホで写真を撮れる状態にしておく。</div>
+            <div class="task-tags">
+              <span class="ttag blue">書類</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>マイナンバーカードが最もスムーズ（免許証でも可、ただし時間がかかる場合あり）</li>
+            <li>スマホのカメラで表裏を鮮明に撮影できる状態に</li>
+            <li>ない場合はマイナンバー通知カード＋住民票でも代替可能（手間は増える）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">インデックス投資の基本を確認する</div>
+            <div class="task-desc">「なぜインデックスなのか」を自分の言葉で説明できるようにしておく。</div>
+            <div class="task-tags">
+              <span class="ttag gray">復習</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>低コスト（信託報酬 0.1%前後）である理由を理解する</li>
+            <li>長期ではアクティブファンドの約80%が市場平均に負ける事実を把握する</li>
+            <li>「世界経済全体の成長に乗る」という感覚を持つ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="stage-complete" id="complete-1">🎉 ステージ1 完了！口座開設に進みましょう</div>
+  </div>
+
+  <!-- BROKER SELECTION -->
+  <div class="section-label">証券会社を選ぶ（初心者はどちらかで十分）</div>
+  <div class="broker-cards">
+    <div class="broker-card recommended">
+      <div class="broker-name">SBI証券</div>
+      <div class="broker-sub">国内最大手・IPO銘柄数No.1</div>
+      <ul class="broker-points">
+        <li>NISA手数料 完全無料</li>
+        <li>住信SBIネット銀行と連携でATM無料</li>
+        <li>Vポイント・Pontaポイント活用可</li>
+        <li>米国株・ETFも充実</li>
+        <li>スマホアプリが使いやすい</li>
+      </ul>
+    </div>
+    <div class="broker-card recommended">
+      <div class="broker-name">楽天証券</div>
+      <div class="broker-sub">楽天経済圏ユーザーに最適</div>
+      <ul class="broker-points">
+        <li>楽天ポイントで投資可能</li>
+        <li>NISA手数料 完全無料</li>
+        <li>楽天銀行とのマネーブリッジで金利UP</li>
+        <li>iSPEEDアプリが高評価</li>
+        <li>楽天カード積立でポイント還元</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div class="stage" id="stage2">
+    <div class="stage-header">
+      <div class="stage-icon green">🏦</div>
+      <div class="stage-meta">
+        <div class="stage-label">ステージ 2</div>
+        <div class="stage-title">証券口座・NISA口座を開設する</div>
+      </div>
+      <div class="stage-badge time">所要：20〜30分（審査は数日）</div>
+    </div>
+
+    <div class="task-list" data-stage="2">
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">証券会社の公式サイトから申込を開始する</div>
+            <div class="task-desc">SBIか楽天を選んで「口座開設」ボタンから申し込む。メールアドレスの登録から始まる。</div>
+            <div class="task-tags">
+              <span class="ttag green">スマホOK</span>
+              <span class="ttag gray">約10分</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>必ずGoogle検索や公式アプリからアクセス（フィッシング詐欺対策）</li>
+            <li>メールアドレス登録 → 本人情報入力（氏名・住所・生年月日）</li>
+            <li>職業・投資経験・年収などのアンケートに回答（正直に答えればOK）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">本人確認をスマホで完了させる</div>
+            <div class="task-desc">マイナンバーカードをスマホカメラで撮影してアップロードする。</div>
+            <div class="task-tags">
+              <span class="ttag blue">写真撮影</span>
+              <span class="ttag gray">約5分</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>明るい場所でカードの四隅が入るように撮影（反射・ぼけに注意）</li>
+            <li>eKYC（スマホ完結）を選ぶと最短翌営業日に口座が開設される</li>
+            <li>郵送を選ぶ場合は1〜2週間かかる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">口座の種類で「特定口座・源泉徴収あり」を選ぶ</div>
+            <div class="task-desc">確定申告が不要になる選択肢。迷ったらこれ一択でOK。</div>
+            <div class="task-tags">
+              <span class="ttag gold">重要</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>「特定口座（源泉徴収あり）」＝ 証券会社が自動で計算・納税してくれる</li>
+            <li>「一般口座」は自分で確定申告が必要なので初心者には不向き</li>
+            <li>後から変更も可能だが、最初から「特定口座・源泉徴収あり」を推奨</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">NISA口座も同時に申し込む（必須！）</div>
+            <div class="task-desc">証券口座と同時申込がほとんど。利益が非課税になる制度なので必ず開設する。</div>
+            <div class="task-tags">
+              <span class="ttag red">絶対やる</span>
+              <span class="ttag gold">非課税</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>NISA口座は1人1口座のみ（後から別の証券会社に移管も可能）</li>
+            <li>申込時にチェックボックスがある場合が多い。必ずチェックを入れる</li>
+            <li>審査に1〜2週間かかる場合がある（税務署の確認が入るため）</li>
+          </ul>
+          <div class="task-info-box">
+            <strong>NISA口座の開設が確認できたら</strong>、マイページや「口座管理」画面に「NISA口座」の表示が出ます。
+          </div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">口座開設完了メールを受け取る</div>
+            <div class="task-desc">ログインIDと初期パスワードが届く。すぐにパスワードを変更して安全に保管する。</div>
+            <div class="task-tags">
+              <span class="ttag blue">セキュリティ</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>ログイン後、すぐにパスワードを強いものに変更する（英数字記号混在・12文字以上推奨）</li>
+            <li>二段階認証（2FA）を必ず設定する</li>
+            <li>IDとパスワードはパスワードマネージャー（1Password等）で管理推奨</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="stage-complete" id="complete-2">🎉 ステージ2 完了！口座に入金してみましょう</div>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div class="stage" id="stage3">
+    <div class="stage-header">
+      <div class="stage-icon gold">💳</div>
+      <div class="stage-meta">
+        <div class="stage-label">ステージ 3</div>
+        <div class="stage-title">初回入金・積立の設定</div>
+      </div>
+      <div class="stage-badge time">所要：30〜60分</div>
+    </div>
+
+    <div class="task-list" data-stage="3">
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">証券口座に入金する（まず少額でOK）</div>
+            <div class="task-desc">銀行振込またはクイック入金で。最初は1〜3万円から試してみる。</div>
+            <div class="task-tags">
+              <span class="ttag green">即時反映</span>
+              <span class="ttag gray">手数料確認</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>クイック入金（即時入金）：アプリ内からネットバンキング経由。手数料無料のことが多い</li>
+            <li>銀行振込：振込手数料がかかる場合あり。反映に時間がかかることも</li>
+            <li>楽天証券なら楽天銀行のマネーブリッジを設定すると自動スイープで便利</li>
+          </ul>
+          <div class="task-info-box">
+            <strong>金額の目安：</strong> 最初は「失っても気にならない額」でOK。操作に慣れることが目的。慣れたら毎月の積立額に増やす。
+          </div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">クレカ積立の設定をする（ポイント狙い）</div>
+            <div class="task-desc">SBI×三井住友カード、楽天×楽天カードなど、カード払いの積立でポイントが貯まる。</div>
+            <div class="task-tags">
+              <span class="ttag gold">ポイント</span>
+              <span class="ttag green">おすすめ</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>SBI証券：三井住友カード（ゴールドNo.なら年100万円利用で翌年から1%還元）</li>
+            <li>楽天証券：楽天カード（0.5〜1%還元）</li>
+            <li>月5万円まで積立でポイント付与（2024年時点の上限。変更の可能性あり）</li>
+            <li>設定は証券会社のマイページから「積立設定」→「クレカ積立」で行う</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">つみたて投資枠（NISA）の積立設定を完了させる</div>
+            <div class="task-desc">「つみたて投資枠」→「積立設定」から銘柄と金額・日付を決める。</div>
+            <div class="task-tags">
+              <span class="ttag gold">NISA</span>
+              <span class="ttag red">メイン設定</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>積立日は毎月同じ日でOK（1日・5日・毎月最初の営業日など）</li>
+            <li>「積立頻度」は毎月で十分（毎日は細かすぎて管理が大変）</li>
+            <li>設定後は「積立設定完了」の確認画面が出るので内容を確認</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="stage-complete" id="complete-3">🎉 ステージ3 完了！銘柄選びに進みましょう</div>
+  </div>
+
+  <!-- FUND SELECTION -->
+  <div class="section-label">初心者におすすめのインデックスファンド</div>
+  <div class="fund-cards">
+    <div class="fund-card top">
+      <div class="fund-rank">🥇</div>
+      <div class="fund-body">
+        <div class="fund-name">eMAXIS Slim 全世界株式（オール・カントリー）</div>
+        <div class="fund-alias">通称「オルカン」</div>
+        <div class="fund-stats">
+          <div class="fund-stat">信託報酬 <strong>0.05775%</strong></div>
+          <div class="fund-stat">対象 <strong>全世界47か国</strong></div>
+          <div class="fund-stat">NISA <strong>◎つみたて対応</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="fund-card top">
+      <div class="fund-rank">🥈</div>
+      <div class="fund-body">
+        <div class="fund-name">eMAXIS Slim 米国株式（S&P500）</div>
+        <div class="fund-alias">通称「Slim S&P500」</div>
+        <div class="fund-stats">
+          <div class="fund-stat">信託報酬 <strong>0.09372%</strong></div>
+          <div class="fund-stat">対象 <strong>米国大型500社</strong></div>
+          <div class="fund-stat">NISA <strong>◎つみたて対応</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="fund-card">
+      <div class="fund-rank">🥉</div>
+      <div class="fund-body">
+        <div class="fund-name">SBI・V・S&P500インデックス・ファンド</div>
+        <div class="fund-alias">SBI証券向け、バンガード連動</div>
+        <div class="fund-stats">
+          <div class="fund-stat">信託報酬 <strong>0.0938%</strong></div>
+          <div class="fund-stat">対象 <strong>米国大型株</strong></div>
+          <div class="fund-stat">NISA <strong>◎つみたて対応</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="fund-card">
+      <div class="fund-rank" style="font-size:1.1rem;">＋</div>
+      <div class="fund-body">
+        <div class="fund-name">楽天・S&P500インデックス・ファンド</div>
+        <div class="fund-alias">楽天証券向け、クレカ積立対応</div>
+        <div class="fund-stats">
+          <div class="fund-stat">信託報酬 <strong>0.077%</strong></div>
+          <div class="fund-stat">対象 <strong>米国大型株</strong></div>
+          <div class="fund-stat">NISA <strong>◎つみたて対応</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 4 -->
+  <div class="stage" id="stage4">
+    <div class="stage-header">
+      <div class="stage-icon green">📈</div>
+      <div class="stage-meta">
+        <div class="stage-label">ステージ 4</div>
+        <div class="stage-title">銘柄を選んで積立を開始する</div>
+      </div>
+      <div class="stage-badge time">所要：15分</div>
+    </div>
+
+    <div class="task-list" data-stage="4">
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">「オルカン」か「S&P500」を1本選ぶ</div>
+            <div class="task-desc">迷ったらオルカン。米国集中でいいならS&P500。どちらも正解。複数買いは不要。</div>
+            <div class="task-tags">
+              <span class="ttag gold">最重要</span>
+              <span class="ttag green">1本でOK</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>オルカンは米国株が60%を占めているので、実質的にはほぼ同じ動き</li>
+            <li>「日本株・新興国も入れたい」→ オルカン、「米国だけでいい」→ S&P500</li>
+            <li>2本以上買っても分散効果はほぼなく、管理が複雑になるだけ</li>
+          </ul>
+          <div class="task-info-box">
+            <strong>どちらを選んでも</strong>、長期積立を継続することの方が銘柄選びより何十倍も重要です。
+          </div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">積立金額と日付を設定して注文確定</div>
+            <div class="task-desc">「積立設定」→ 銘柄検索 → 金額・頻度・日付を入力 → 確定ボタンを押す。</div>
+            <div class="task-tags">
+              <span class="ttag blue">操作</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>積立頻度：毎月（毎日は不要）</li>
+            <li>積立日：毎月1日や給料日翌日など、決まった日に設定</li>
+            <li>配当金コース：「再投資型（成長投資型）」を選ぶ（複利効果を活かすため）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">積立設定が完了したことを確認する</div>
+            <div class="task-desc">「積立設定一覧」で銘柄・金額・日付が正しく登録されているか確認する。</div>
+            <div class="task-tags">
+              <span class="ttag gray">確認</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>マイページ → 「積立設定」または「つみたて設定一覧」で確認</li>
+            <li>次回積立日と金額が表示されていれば設定完了</li>
+            <li>初回の積立実行後、「保有残高」に反映されることを確認する</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="stage-complete" id="complete-4">🎉 ステージ4 完了！あとは継続するだけです</div>
+  </div>
+
+  <!-- STAGE 5 -->
+  <div class="stage" id="stage5">
+    <div class="stage-header">
+      <div class="stage-icon navy">🔁</div>
+      <div class="stage-meta">
+        <div class="stage-label">ステージ 5</div>
+        <div class="stage-title">継続するためのルールを作る</div>
+      </div>
+      <div class="stage-badge time">一生モノのルール</div>
+    </div>
+
+    <div class="task-list" data-stage="5">
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">月1回だけ残高を確認するルールにする</div>
+            <div class="task-desc">毎日見ると精神的に消耗する。月1回・給料日前後に確認する習慣を作る。</div>
+            <div class="task-tags">
+              <span class="ttag green">継続</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>短期の含み損はほぼ意味がない。1〜2週間の下落で慌てない</li>
+            <li>月1確認ルールをスマホのリマインダーに設定しておく</li>
+            <li>年1回の「ポートフォリオ全体見直し」だけで十分な場合も多い</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">暴落時の行動ルールを決めておく</div>
+            <div class="task-desc">「-30%になっても売らない」など、事前に決めておくことが暴落時の冷静さを保つ。</div>
+            <div class="task-tags">
+              <span class="ttag red">メンタル</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>過去の暴落（リーマン・コロナなど）はすべて回復していることを覚えておく</li>
+            <li>「暴落したら積立額を増やすチャンス」と捉えるルールを作る</li>
+            <li>SNSや経済ニュースに踊らされないため、見る頻度も制限する</li>
+          </ul>
+          <div class="task-info-box">
+            <strong>暴落時のマイルール例：</strong>「-20%でも絶対売らない。-30%になったら積立額を1.5倍にする」など、自分なりのルールを今のうちに書いておく。
+          </div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">年1回・NISA枠の使用状況を確認する</div>
+            <div class="task-desc">年間120万円（つみたて）+ 240万円（成長）の枠を最大活用できているか確認。</div>
+            <div class="task-tags">
+              <span class="ttag gold">NISA</span>
+              <span class="ttag gray">年次確認</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>毎年1月に「NISA残高」をリセット。年初に枠の確認を行う</li>
+            <li>余裕があれば成長投資枠（240万円）でスポット購入を検討</li>
+            <li>生涯投資枠1,800万円を意識して長期計画を立てる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-main">
+          <div class="task-cb"><span class="task-cb-check">✓</span></div>
+          <div class="task-body">
+            <div class="task-name">収入が上がったら積立額を増やす</div>
+            <div class="task-desc">昇給・副収入・ボーナスのタイミングで積立額の見直しを習慣にする。</div>
+            <div class="task-tags">
+              <span class="ttag green">成長</span>
+            </div>
+          </div>
+          <div class="task-detail-toggle">詳細 ▾</div>
+        </div>
+        <div class="task-detail">
+          <ul>
+            <li>「昇給したら差額の半分を積立に回す」などのルールを決める</li>
+            <li>生活費が上がらない限り、収入増加分は投資に振り向けるのが最も効率的</li>
+            <li>ボーナスは成長投資枠（NISA）でスポット購入に使う手も有効</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="stage-complete" id="complete-5">🏆 全ステージ完了！投資家としての第一歩を踏み出しました</div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section-label">初心者がよくはまる落とし穴</div>
+  <div class="tips-section">
+    <div class="tips-title">⚠️ やってはいけないこと</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h4>「今が高値だから待つ」はNG</h4>
+        <p>底を当てることは誰にもできない。早く始めた人が時間を味方にできる。今日が一番若い日。</p>
+      </div>
+      <div class="tip-card">
+        <h4>SNSの「爆益報告」に乗らない</h4>
+        <p>高リスク商品の成功例は目立つが、失敗は報告されない。インデックス積立の地味さが実は強さ。</p>
+      </div>
+      <div class="tip-card">
+        <h4>手数料の高いファンドを買わない</h4>
+        <p>銀行や保険会社で勧められる投信は手数料が高いものが多い。信託報酬0.2%以下を基準に。</p>
+      </div>
+      <div class="tip-card">
+        <h4>含み損で夜眠れないなら多すぎ</h4>
+        <p>気になって眠れないなら投資額が多すぎる。生活に影響しない額まで減らすことも正解。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPULAR FUNDS TOP 10 -->
+  <div class="section-label">日本で人気のファンド ランキング（インデックス＋アクティブ）</div>
+
+  <div class="pf-legend">
+    <span class="pf-badge-ex idx">インデックス</span> 市場平均に連動・低コスト
+    <span class="pf-badge-ex act" style="margin-left:16px;">アクティブ</span> プロが銘柄選択・高リターンを狙う
+  </div>
+
+  <div class="popular-funds">
+
+    <div class="pf-header">
+      <div class="pf-col-rank">順位</div>
+      <div class="pf-col-name">ファンド名</div>
+      <div class="pf-col-type">種別</div>
+      <div class="pf-col-cost">信託報酬</div>
+      <div class="pf-col-target">投資対象</div>
+      <div class="pf-col-nisa">NISA</div>
+    </div>
+
+    <!-- 1 オルカン -->
+    <div class="pf-row rank1">
+      <div class="pf-col-rank"><span class="pf-rank-num gold">🥇1</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">eMAXIS Slim 全世界株式（オール・カントリー）</div>
+        <div class="pf-alias">通称「オルカン」— 純資産残高 国内No.1・流入額トップ</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge idx">インデックス</span></div>
+      <div class="pf-col-cost"><span class="pf-cost low">0.05775%</span></div>
+      <div class="pf-col-target">全世界47か国・約3,000銘柄</div>
+      <div class="pf-col-nisa"><span class="pf-nisa yes">つみたて◎</span></div>
+    </div>
+
+    <!-- 2 Slim S&P500 -->
+    <div class="pf-row rank2">
+      <div class="pf-col-rank"><span class="pf-rank-num silver">🥈2</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">eMAXIS Slim 米国株式（S&P500）</div>
+        <div class="pf-alias">通称「Slim S&P500」— 長年の人気ランキング常連</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge idx">インデックス</span></div>
+      <div class="pf-col-cost"><span class="pf-cost low">0.09372%</span></div>
+      <div class="pf-col-target">米国大型株500社</div>
+      <div class="pf-col-nisa"><span class="pf-nisa yes">つみたて◎</span></div>
+    </div>
+
+    <!-- 3 ひふみプラス（アクティブ） -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num bronze">🥉3</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">ひふみプラス</div>
+        <div class="pf-alias">レオス・キャピタル運用。日本株中心・国内アクティブの代名詞</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge act">アクティブ</span></div>
+      <div class="pf-col-cost"><span class="pf-cost mid">1.078%</span></div>
+      <div class="pf-col-target">日本株中心（一部海外株含む）</div>
+      <div class="pf-col-nisa"><span class="pf-nisa yes">つみたて◎</span></div>
+    </div>
+
+    <!-- 4 SBI S&P500 -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num">4</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">SBI・V・S&P500インデックス・ファンド</div>
+        <div class="pf-alias">バンガード社ETF（VOO）連動。SBI証券での定番</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge idx">インデックス</span></div>
+      <div class="pf-col-cost"><span class="pf-cost low">0.0938%</span></div>
+      <div class="pf-col-target">米国大型株500社</div>
+      <div class="pf-col-nisa"><span class="pf-nisa yes">つみたて◎</span></div>
+    </div>
+
+    <!-- 5 アライアンス・バーンスタイン（アクティブ） -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num">5</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">アライアンス・バーンスタイン・米国成長株投信 Dコース</div>
+        <div class="pf-alias">通称「AB米国成長株D」— 長年の高人気アクティブ</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge act">アクティブ</span></div>
+      <div class="pf-col-cost"><span class="pf-cost high">1.727%</span></div>
+      <div class="pf-col-target">米国成長株（GAFAM等中心）</div>
+      <div class="pf-col-nisa"><span class="pf-nisa growth">成長枠◯</span></div>
+    </div>
+
+    <!-- 6 楽天S&P500 -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num">6</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">楽天・S&P500インデックス・ファンド</div>
+        <div class="pf-alias">楽天カード積立でポイント還元。楽天証券ユーザーの定番</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge idx">インデックス</span></div>
+      <div class="pf-col-cost"><span class="pf-cost low">0.077%</span></div>
+      <div class="pf-col-target">米国大型株500社</div>
+      <div class="pf-col-nisa"><span class="pf-nisa yes">つみたて◎</span></div>
+    </div>
+
+    <!-- 7 キャピタル世界株式（アクティブ） -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num">7</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">キャピタル世界株式ファンド</div>
+        <div class="pf-alias">キャピタル・グループ運用。長期実績が評価される海外アクティブ</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge act">アクティブ</span></div>
+      <div class="pf-col-cost"><span class="pf-cost mid">1.694%</span></div>
+      <div class="pf-col-target">全世界株式（先進国中心）</div>
+      <div class="pf-col-nisa"><span class="pf-nisa growth">成長枠◯</span></div>
+    </div>
+
+    <!-- 8 iFreeNEXT FANG+ -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num">8</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">iFreeNEXT FANG+インデックス</div>
+        <div class="pf-alias">GAFAM＋テスラ・エヌビディアなど10銘柄。高リターン・高リスク</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge idx">インデックス</span></div>
+      <div class="pf-col-cost"><span class="pf-cost mid">0.7755%</span></div>
+      <div class="pf-col-target">米国テック大型10銘柄</div>
+      <div class="pf-col-nisa"><span class="pf-nisa growth">成長枠◯</span></div>
+    </div>
+
+    <!-- 9 フィデリティ・日本成長株（アクティブ） -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num">9</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">フィデリティ・日本成長株・ファンド</div>
+        <div class="pf-alias">フィデリティ投信。日本の成長企業を発掘するアクティブ運用</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge act">アクティブ</span></div>
+      <div class="pf-col-cost"><span class="pf-cost mid">1.6775%</span></div>
+      <div class="pf-col-target">日本の成長株・中小型株中心</div>
+      <div class="pf-col-nisa"><span class="pf-nisa yes">つみたて◎</span></div>
+    </div>
+
+    <!-- 10 Slim バランス8資産 -->
+    <div class="pf-row">
+      <div class="pf-col-rank"><span class="pf-rank-num">10</span></div>
+      <div class="pf-col-name">
+        <div class="pf-name">eMAXIS Slim バランス（8資産均等型）</div>
+        <div class="pf-alias">株・債券・REIT×国内外、1本で8分散。初心者の「とりあえず1本」枠</div>
+      </div>
+      <div class="pf-col-type"><span class="pf-badge idx">インデックス</span></div>
+      <div class="pf-col-cost"><span class="pf-cost low">0.143%</span></div>
+      <div class="pf-col-target">8資産均等（株・債券・REIT）</div>
+      <div class="pf-col-nisa"><span class="pf-nisa yes">つみたて◎</span></div>
+    </div>
+
+    <div class="pf-note">
+      ※ 信託報酬は2024年時点の目安。順位は純資産残高・流入額・販売件数を総合した概算。<br>
+      <strong>インデックスは低コストで長期向き、アクティブは高コストだが市場平均超えを狙う。</strong>どちらが優れているかは商品・期間によって異なります。まずはインデックスで土台を作り、慣れたらアクティブも検討を。
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta" id="finalCta">
+    <h2>ロードマップを完走したら次のステップへ</h2>
+    <p>積立が軌道に乗ったら、中級者編でポートフォリオを設計してみましょう。</p>
+    <div class="cta-links">
+      <a href="https://saitomoyasu.github.io/invest/" class="cta-link" target="_blank" rel="noopener">初心者編を読む</a>
+      <a href="https://saitomoyasu.github.io/invest2/" class="cta-link outline" target="_blank" rel="noopener">中級者編を読む</a>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<footer>
+  <p style="font-size:0.88rem;color:rgba(255,255,255,0.6);margin-bottom:6px;">投資スタート 実践ロードマップ</p>
+  <p>本資料は教育目的で作成されています。投資には元本割れのリスクがあります。<br>実際の投資判断はご自身の責任で行い、必要に応じて専門家にご相談ください。</p>
+  <p style="margin-top:14px;">初心者編・中級者編と合わせてご活用ください</p>
+</footer>
+
+<script>
+// ===== TASK TOGGLE =====
+function toggleTask(item) {
+  // Don't toggle if clicking detail toggle
+  item.classList.toggle('completed');
+  updateProgress();
+  checkStageComplete(item);
+}
+
+// ===== DETAIL EXPAND =====
+document.querySelectorAll('.task-detail-toggle').forEach(toggle => {
+  toggle.addEventListener('click', function(e) {
+    e.stopPropagation();
+    const item = this.closest('.task-item');
+    const detail = item.querySelector('.task-detail');
+    const isOpen = detail.classList.contains('open');
+    detail.classList.toggle('open');
+    this.textContent = isOpen ? '詳細 ▾' : '詳細 ▴';
+  });
+});
+
+// ===== PROGRESS =====
+function updateProgress() {
+  const all = document.querySelectorAll('.task-item');
+  const done = document.querySelectorAll('.task-item.completed');
+  const total = all.length;
+  const count = done.length;
+  const pct = total > 0 ? (count / total * 100) : 0;
+
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = count;
+  document.getElementById('progressTotal').textContent = total;
+}
+
+function checkStageComplete(changedItem) {
+  const list = changedItem.closest('.task-list');
+  if (!list) return;
+  const stageId = list.dataset.stage;
+  const items = list.querySelectorAll('.task-item');
+  const done  = list.querySelectorAll('.task-item.completed');
+  const banner = document.getElementById('complete-' + stageId);
+  if (banner) {
+    if (done.length === items.length && items.length > 0) {
+      banner.classList.add('show');
+    } else {
+      banner.classList.remove('show');
+    }
+  }
+}
+
+// ===== SIMULATOR =====
+const simAmount = document.getElementById('simAmount');
+const simRate   = document.getElementById('simRate');
+const simYears  = document.getElementById('simYears');
+
+function fmt(n) {
+  if (n >= 10000) return Math.round(n / 10000) + '万円';
+  return Math.round(n).toLocaleString() + '円';
+}
+
+function calcSim() {
+  const monthly = parseInt(simAmount.value);
+  const rate    = parseFloat(simRate.value) / 100 / 12;
+  const months  = parseInt(simYears.value) * 12;
+
+  const total = monthly * (Math.pow(1 + rate, months) - 1) / rate;
+  const principal = monthly * months;
+  const profit = total - principal;
+
+  document.getElementById('simAmountVal').textContent = monthly.toLocaleString() + '円';
+  document.getElementById('simRateVal').textContent   = parseFloat(simRate.value).toFixed(1) + '%';
+  document.getElementById('simYearsVal').textContent  = simYears.value + '年';
+  document.getElementById('simPrincipal').textContent = fmt(principal);
+  document.getElementById('simProfit').textContent    = '+' + fmt(profit);
+  document.getElementById('simTotal').textContent     = fmt(total);
+}
+
+simAmount.addEventListener('input', calcSim);
+simRate.addEventListener('input', calcSim);
+simYears.addEventListener('input', calcSim);
+
+// ===== INIT =====
+updateProgress();
+calcSim();
+</script>
+</body>
+</html>
